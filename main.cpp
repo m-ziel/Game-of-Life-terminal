@@ -183,6 +183,7 @@ int main(int argc, char* argv[]) {
 	newMatrix.updateDisplay();
 	
 	while(true) {
+		sleep(tickrate);
 		oldMatrix = newMatrix;
 		for(Sizet y = 0; y < height; y++) {
 			for(Sizet x = 0; x < width; x++) {
@@ -199,7 +200,6 @@ int main(int argc, char* argv[]) {
 		if(newMatrix == oldMatrix) {
 			break;
 		}
-		sleep(tickrate);
 	}
 
 	std::cout << "\n\tkoniec" << std::endl;

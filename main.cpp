@@ -12,9 +12,9 @@
 using Sizet = std::size_t;
 
 const char* CMD_ARGS_FORMAT_MESSAGE = "\t\tFormat argumentow:\n"
-			"\tszerokosc wysokosc tickrate [ustawienie_start]\n"
+			"\tszerokosc wysokosc tickrate ustawienie_start\n"
 			"- szerokosc, wysokosc to wymiary planszy\n"
-			"- tickrate to odwrotnosc czestotliwosci odswiezania planszy w milisekundach\n"
+			"- tickrate to odwrotnosc czestotliwosci odswiezania planszy (w milisekundach)\n"
 			"- ustawienie_start to sciezka do pliku z ustawieniem poczatkowym\n";
 
 class GameMatrix {
@@ -33,7 +33,7 @@ public:
 	ElementRefType operator()(int x, int y) {
 		return matrixData_[matrixDataIndexFromCell(x, y)];
 	}
-	// zwraca wartoœæ zamiast referencji dziêki czemu mo¿e byc const qualified
+	// zwraca wartoï¿½ï¿½ zamiast referencji dziï¿½ki czemu moï¿½e byc const qualified
 	ElementType at(int x, int y) const {
 		return matrixData_[matrixDataIndexFromCell(x, y)];
 	}
@@ -60,7 +60,7 @@ public:
 		};
 		int aliveNeighborsCount = 0;
 		for(const auto& i : neighborCellCoords) {
-			// jeœli ten s¹siad istnieje i ¿yje
+			// jeï¿½li ten sï¿½siad istnieje i ï¿½yje
 			if(atIfExists(i.first, i.second)) {
 				aliveNeighborsCount++;
 			}
@@ -85,7 +85,7 @@ private:
 		}
 		std::cout << std::flush;
 	}
-	// zwraca at je¿eli koórka istnieje, w przeciwnym wypadku false
+	// zwraca at jeï¿½eli koï¿½rka istnieje, w przeciwnym wypadku false
 	bool atIfExists(int x, int y) const {
 		if(cellExists(x,y)) {
 			return this->at(x, y);
@@ -109,7 +109,7 @@ struct CmdArgs {
 
 bool parseCmdArgs(int argc, char* argv[], CmdArgs* args) {
 	using std::cerr;
-	if(argc != 4 && argc != 5) {
+	if(argc != 5) {
 		cerr << "Zla liczba argumentow.\n";
 		return false;
 	}
@@ -128,9 +128,7 @@ bool parseCmdArgs(int argc, char* argv[], CmdArgs* args) {
 		cerr << "Wartosci musza byc dodatnie.\n";
 		return false;
 	}
-	if(argc == 5) {
-		args->initialPosFilePath = argv[4];
-	}
+	args->initialPosFilePath = argv[4];
 	args->width = width;
 	args->height = height;
 	args->tickrate = tickrate;
@@ -156,7 +154,7 @@ void sleep(int ms) {
 }
 
 int main(int argc, char* argv[]) {
-	// w³¹cza pe³ne buforowanie dla stdout co znacznie poprawia wydajnoœæ
+	// wï¿½ï¿½cza peï¿½ne buforowanie dla stdout co znacznie poprawia wydajnoï¿½ï¿½
 	std::setvbuf(stdout, nullptr, _IOFBF, BUFSIZ);
 
 	CmdArgs cmdArgs = { };
@@ -175,24 +173,12 @@ int main(int argc, char* argv[]) {
 	GameMatrix newMatrix(width, height);
 	GameMatrix oldMatrix(width, height);
 	
-	// wype³nij planszê danymi pocz¹tkowymi z plkiu
+	// wypeï¿½nij planszï¿½ danymi poczï¿½tkowymi z plkiu
 	for(const auto& i : initialCoords) {
 		if(newMatrix.cellExists(i.first, i.second)) {
 			newMatrix(i.first, i.second) = true;
 		}
 	}
-
-
-	/*newMatrix(11, 1) = true;
-	newMatrix(11, 2) = true;
-	newMatrix(12, 1) = true;
-	newMatrix(12, 2) = true;
-
-	newMatrix(30, 15) = true;
-	newMatrix(31, 15) = true;
-	newMatrix(32, 15) = true;
-	newMatrix(30, 16) = true;
-	newMatrix(31, 17) = true;*/
 
 	newMatrix.updateDisplay();
 	
